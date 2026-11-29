@@ -2,6 +2,9 @@
 // 深色玻璃拟态风格 - 交互脚本
 // ===================================
 
+// 标记 JS 已就绪（CSS 据此启用入场动画，避免脚本加载失败导致整页空白）
+document.documentElement.classList.add('js-ready');
+
 document.addEventListener('DOMContentLoaded', function () {
   // 控制台欢迎信息
   console.log(
@@ -22,6 +25,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // 若已注入过则跳过
   if (document.getElementById('hero-card')) return;
 
+  // 动态统计文章总数
+  const postCount = document.querySelectorAll('#recent-posts .recent-post-item').length;
+
   const hero = document.createElement('section');
   hero.id = 'hero-card';
   hero.className = 'hero-card animate-rise';
@@ -30,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="hero-glow hero-glow-sky" aria-hidden="true"></div>' +
     '<div class="hero-glow hero-glow-fuchsia" aria-hidden="true"></div>' +
     '<div class="hero-inner">' +
-    '  <img class="hero-avatar" src="/img/avatar.jpg" alt="头像" loading="lazy">' +
+    '  <img class="hero-avatar" src="/img/avatar.svg" alt="头像" loading="lazy">' +
     '  <div class="hero-body">' +
     '    <p class="hero-eyebrow">Personal Blog</p>' +
     '    <h1 class="hero-title">kmrx-blog</h1>' +
@@ -39,11 +45,64 @@ document.addEventListener('DOMContentLoaded', function () {
     '  </div>' +
     '</div>' +
     '<div class="hero-actions">' +
-    '  <span class="hero-badge"><span class="hero-dot" aria-hidden="true"></span>共 2 篇文章</span>' +
+    '  <span class="hero-badge"><span class="hero-dot" aria-hidden="true"></span>共 ' + postCount + ' 篇文章</span>' +
     '  <a class="hero-btn" href="/about/"><span>关于我</span><span class="hero-btn-arrow" aria-hidden="true">→</span></a>' +
     '</div>';
 
   recentPosts.parentNode.insertBefore(hero, recentPosts);
+
+  // 在文章列表上方注入 "Latest 最新文章" 区块标题
+  const sectionHead = document.createElement('div');
+  sectionHead.className = 'section-head';
+  sectionHead.innerHTML =
+    '<div><p class="section-eyebrow">Latest</p><h2 class="section-title">最新文章</h2></div>' +
+    '<a class="section-more" href="/archives/">全部文章 →</a>';
+  recentPosts.parentNode.insertBefore(sectionHead, recentPosts);
+});
+
+// ===================================
+// 关于页封面卡（参照 fishmo.top 关于页）
+// ===================================
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.location.pathname.indexOf('/about/') !== 0) return;
+
+  const container = document.querySelector('.page #article-container, #article-container');
+  if (!container) return;
+  if (document.getElementById('about-cover')) return;
+
+  const cover = document.createElement('div');
+  cover.id = 'about-cover';
+  cover.className = 'about-cover';
+  cover.innerHTML =
+    '<div class="about-cover-img"><img src="/img/banner.svg" alt="封面"></div>' +
+    '<img class="about-avatar" src="/img/avatar.svg" alt="头像">' +
+    '<div class="about-body">' +
+    '  <h1 class="about-name">你好，我是 bk268</h1>' +
+    '  <p class="about-eyebrow">Personal Blog · Hexo</p>' +
+    '</div>';
+
+  container.parentNode.insertBefore(cover, container);
+});
+
+// ===================================
+// 留言板占位（参照 fishmo.top 留言板结构）
+// ===================================
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.location.pathname.indexOf('/link/') !== 0) return;
+
+  const container = document.querySelector('.page #article-container, #article-container');
+  if (!container) return;
+  if (document.getElementById('guestbook-placeholder')) return;
+
+  const gb = document.createElement('div');
+  gb.id = 'guestbook-placeholder';
+  gb.className = 'guestbook-placeholder';
+  gb.innerHTML =
+    '<p style="margin:0 0 8px;font-size:15px;color:var(--text);">Guestbook · 留言板</p>' +
+    '<p style="margin:0;">登录后即可留言，随时可以删除自己的留言或回复。</p>' +
+    '<p style="margin:12px 0 0;color:var(--text-faint);font-size:12px;">静态站演示，暂未接入后端留言功能。</p>';
+
+  container.parentNode.insertBefore(gb, container);
 });
 
 // ===================================

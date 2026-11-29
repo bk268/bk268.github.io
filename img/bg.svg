@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="864" viewBox="0 0 1536 864">
+  <rect width="1536" height="864" fill="#1e293b"/>
+  <rect x="0" y="0" width="1536" height="864" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="50%" y="48%" fill="#64748b" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="60" text-anchor="middle" dominant-baseline="middle">背景占位</text>
+  <text x="50%" y="58%" fill="#475569" font-family="monospace" font-size="34" text-anchor="middle" dominant-baseline="middle">1536x864 · 16:9</text>
+</svg>

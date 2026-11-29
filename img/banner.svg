@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="640" viewBox="0 0 1536 640">
+  <rect width="1536" height="640" fill="#1e293b"/>
+  <rect x="0" y="0" width="1536" height="640" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="50%" y="48%" fill="#64748b" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="44" text-anchor="middle" dominant-baseline="middle">首页横幅占位</text>
+  <text x="50%" y="58%" fill="#475569" font-family="monospace" font-size="25" text-anchor="middle" dominant-baseline="middle">1536x640 · 宽幅 2.4:1</text>
+</svg>

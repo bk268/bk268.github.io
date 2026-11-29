@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#1e293b"/>
+  <rect x="0" y="0" width="800" height="450" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="50%" y="48%" fill="#64748b" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="31" text-anchor="middle" dominant-baseline="middle">文章封面占位</text>
+  <text x="50%" y="58%" fill="#475569" font-family="monospace" font-size="18" text-anchor="middle" dominant-baseline="middle">800x450 · 16:9</text>
+</svg>
